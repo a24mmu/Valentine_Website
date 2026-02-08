@@ -1,0 +1,318 @@
+:root {
+  --bg-color: #FFF4E6;
+  --text-color: #962E2A;
+  --hover-color: #98A869;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--bg-color);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 2;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--hover-color);
+}
+
+/* SECTIONS */
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.section p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* HERO */
+.hero h1 {
+  font-size: 2.4rem;
+  margin: 25px 0 10px;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.hero-image img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: auto;
+  display: block;
+}
+
+/* JOURNEY */
+.journey-content {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+}
+
+.journey-image img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 12px;
+}
+
+/* FOOTER */
+.footer {
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+@media (min-width: 768px) {
+  .journey-content {
+    flex-direction: row;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .journey-text {
+    max-width: 400px;
+  }
+}
+
+/* ========================= */
+/* BACKGROUND FLOATING HEARTS */
+/* ========================= */
+
+.hearts-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hearts-background span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 26px;
+  color: #962E2A;
+  opacity: 0.35;
+  animation: floatUp 12s linear infinite;
+}
+
+/* Different positions & speeds */
+.hearts-background span:nth-child(1) { left: 10%; animation-duration: 14s; }
+.hearts-background span:nth-child(2) { left: 25%; animation-duration: 18s; font-size: 18px; }
+.hearts-background span:nth-child(3) { left: 40%; animation-duration: 16s; }
+.hearts-background span:nth-child(4) { left: 60%; animation-duration: 20s; font-size: 20px; }
+.hearts-background span:nth-child(5) { left: 75%; animation-duration: 15s; }
+.hearts-background span:nth-child(6) { left: 90%; animation-duration: 19s; font-size: 16px; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ========================= */
+/* LOVE BUTTON */
+/* ========================= */
+
+.love-btn {
+  margin-top: 30px;
+  padding: 12px 28px;
+  background-color: #962E2A;
+  color: #FFF4E6;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.love-btn:hover {
+  background-color: #98A869;
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* HEART BURST ON CLICK */
+/* ========================= */
+
+.heart-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.heart-burst span {
+  position: absolute;
+  bottom: 20%;
+  font-size: 24px;
+  color: #962E2A;
+  animation: burst 0.8s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(0) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5) translateY(-150px);
+    opacity: 0;
+  }
+}
+
+/* ========================= */
+/* MODAL POPUP */
+/* ========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 244, 230, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #FFF4E6;
+  color: #962E2A;
+  padding: 50px 40px; 
+  border-radius: 16px;
+  text-align: center;
+  max-width: 550px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(150, 46, 42, 0.25);
+  animation: popIn 0.4s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 1.05rem;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #962E2A;
+}
+
+.close-btn:hover {
+  color: #98A869;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* ========================= */
+/* WHY I LOVE YOU SECTION */
+/* ========================= */
+
+.why-love {
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.why-love h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.why-love p {
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+
